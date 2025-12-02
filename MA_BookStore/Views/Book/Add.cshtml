@@ -1,0 +1,90 @@
+﻿@model MA_BookStore.Models.Domain.Book
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white text-center">
+                    <h4 class="mb-0">Add New Book</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Add" method="post">
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-semibold">Title *</label>
+                            <input type="text" class="form-control form-control-lg" asp-for="Title" placeholder="Enter book title" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Genre -->
+                        <div class="mb-3">
+                            <label asp-for="GenreId" class="form-label fw-semibold">Genre *</label>
+                            <select asp-for="GenreId" asp-items="Model.GenreList" class="form-select form-select-lg">
+                                <option value="">-- Select Genre --</option>
+                            </select>
+                            <span asp-validation-for="GenreId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- ISBN -->
+                        <div class="mb-3">
+                            <label asp-for="Isbn" class="form-label fw-semibold">ISBN *</label>
+                            <input type="text" class="form-control form-control-lg" asp-for="Isbn" placeholder="Enter ISBN number" />
+                            <span asp-validation-for="Isbn" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Total Pages -->
+                        <div class="mb-3">
+                            <label asp-for="TotalPages" class="form-label fw-semibold">Total Pages *</label>
+                            <input type="number" class="form-control form-control-lg" asp-for="TotalPages" placeholder="Enter total pages" />
+                            <span asp-validation-for="TotalPages" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Author -->
+                        <div class="mb-3">
+                            <label asp-for="AuthorId" class="form-label fw-semibold">Author *</label>
+                            <select asp-for="AuthorId" asp-items="Model.AuthorList" class="form-select form-select-lg">
+                                <option value="">-- Select Author --</option>
+                            </select>
+                            <span asp-validation-for="AuthorId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Publisher -->
+                        <div class="mb-3">
+                            <label asp-for="PublisherId" class="form-label fw-semibold">Publisher *</label>
+                            <select asp-for="PublisherId" asp-items="Model.PublisherList" class="form-select form-select-lg">
+                                <option value="">-- Select Publisher --</option>
+                            </select>
+                            <span asp-validation-for="PublisherId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Status Message -->
+                        @if (TempData["msg"] != null)
+                        {
+                            <div class="alert alert-info mt-3">
+                                @TempData["msg"]
+                            </div>
+                        }
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-dark px-4">
+                                <i class="bi bi-save"></i> Save
+                            </button>
+
+                            <a href="/Book/GetAll" class="btn btn-outline-primary px-4">
+                                <i class="bi bi-list"></i> List
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
